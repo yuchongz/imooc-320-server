@@ -3,7 +3,7 @@ name: deploy myblog
 on:
   push:
     branches:
-      - 'main' # 针对 main 分支
+      - 'master' # 针对 main 分支
     paths:
       - '.github/workflows/*'
       - 'src/**'
@@ -22,17 +22,17 @@ jobs:
           mkdir -p ~/.ssh/
           echo "${{secrets.MY_ID_RSA}}" > ~/.ssh/id_rsa
           chmod 600 ~/.ssh/id_rsa
-          ssh-keyscan 125.124.59.115 >> ~/.ssh/known_hosts
+          ssh-keyscan 47.121.199.34 >> ~/.ssh/known_hosts
 
       - name: deploy # 自动发布
         run: |
-          ssh root@125.124.59.115 "
+          ssh root@47.121.199.34 "
             # 注意：服务器已经 git clone 代码到 /root/myblog/imooc-320-server 目录
 
             cd /root/myblog/imooc-320-server;
             git checkout . ;
-            git checkout main;
-            git pull origin main; # 重新下载最新的代码
+            git checkout master;
+            git pull origin master; # 重新下载最新的代码
 
             # 重启服务
             npm install;
